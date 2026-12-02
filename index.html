@@ -1,56 +1,1309 @@
-# Quickstart for GitHub Pages
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <title>إنتِ تطلبين وأنا أنفّذ - هيلو كيتي</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 55%, #1c2638 0%, #0b0f18 58%, #05070c 100%);
+      font-family: "Tajawal", "Segoe UI", Tahoma, sans-serif;
+    }
+    canvas {
+      display: block;
+    }
 
-You can use GitHub Pages to showcase open source projects, host a blog, or even share your résumé. This guide will help get you started on creating your next website.
+    .overlay-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      overflow-y: auto;
+      background: radial-gradient(circle at 50% 45%, #222f46 0%, #0c111b 65%, #05070c 100%);
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.75s ease;
+    }
+    .overlay-screen.hidden {
+      opacity: 0;
+      transform: scale(1.03);
+      visibility: hidden;
+      pointer-events: none;
+    }
 
-## Introduction
+    /* القلوب الوردية المتطايرة بنعومة وبدون توقف */
+    .letter-hearts-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 11;
+      pointer-events: none;
+      overflow: hidden;
+      opacity: 0;
+      transition: opacity 0.9s ease;
+    }
+    .letter-hearts-layer.active {
+      opacity: 1;
+    }
 
-In this guide, you'll create a user site at `<username>.github.io`.
+    .floating-pink-heart {
+      position: absolute;
+      bottom: -44px;
+      left: var(--x, 50%);
+      width: var(--size, 18px);
+      height: var(--size, 18px);
+      transform: translate3d(0px, 0px, 0) rotate(-10deg) scale(0.85);
+      opacity: 0;
+      will-change: transform, opacity;
+      animation: continuousSoftHeart var(--dur, 10s) linear var(--delay, 0s) infinite;
+      filter: drop-shadow(0 4px 10px rgba(244, 143, 177, 0.32));
+    }
 
-## Creating your website
+    .floating-pink-heart svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
 
-1. In the upper-right corner of any page, select <svg version="1.1" width="16" height="16" viewBox="0 0 16 16" class="octicon octicon-plus" aria-label="Create something new" role="img"><path d="M7.75 2a.75.75 0 0 1 .75.75V7h4.25a.75.75 0 0 1 0 1.5H8.5v4.25a.75.75 0 0 1-1.5 0V8.5H2.75a.75.75 0 0 1 0-1.5H7V2.75A.75.75 0 0 1 7.75 2Z"></path></svg>, then click **New repository**.
+    @keyframes continuousSoftHeart {
+      0% {
+        transform: translate3d(0px, 0px, 0) rotate(-10deg) scale(0.85);
+        opacity: 0;
+      }
+      12% {
+        opacity: var(--peak-opacity, 0.72);
+      }
+      35% {
+        transform: translate3d(var(--drift-x, 16px), -36vh, 0) rotate(6deg) scale(0.96);
+        opacity: var(--peak-opacity, 0.72);
+      }
+      68% {
+        transform: translate3d(calc(var(--drift-x, 16px) * -0.7), -72vh, 0) rotate(-6deg) scale(1.02);
+        opacity: var(--peak-opacity, 0.72);
+      }
+      88% {
+        opacity: calc(var(--peak-opacity, 0.72) * 0.45);
+      }
+      100% {
+        transform: translate3d(calc(var(--drift-x, 16px) * 0.35), -112vh, 0) rotate(5deg) scale(0.92);
+        opacity: 0;
+      }
+    }
 
-   ![Screenshot of a GitHub dropdown menu showing options to create new items. The menu item "New repository" is outlined in dark orange.](/assets/images/help/repository/repo-create-global-nav-update.png)
-2. Enter `username.github.io` as the repository name. Replace `username` with your GitHub username. For example, if your username is `octocat`, the repository name should be `octocat.github.io`.
-   ![Screenshot of GitHub Pages settings in a repository. The repository name field contains the text "octocat.github.io" and is outlined in dark orange.](/assets/images/help/pages/create-repository-name-pages.png)
-3. Choose a repository visibility. For more information, see [About repositories](/en/repositories/creating-and-managing-repositories/about-repositories#about-repository-visibility).
-4. Toggle **Add README** to **On**.
-5. Click **Create repository**.
-6. Under your repository name, click **<svg version="1.1" width="16" height="16" viewBox="0 0 16 16" class="octicon octicon-gear" aria-label="gear" role="img"><path d="M8 0a8.2 8.2 0 0 1 .701.031C9.444.095 9.99.645 10.16 1.29l.288 1.107c.018.066.079.158.212.224.231.114.454.243.668.386.123.082.233.09.299.071l1.103-.303c.644-.176 1.392.021 1.82.63.27.385.506.792.704 1.218.315.675.111 1.422-.364 1.891l-.814.806c-.049.048-.098.147-.088.294.016.257.016.515 0 .772-.01.147.038.246.088.294l.814.806c.475.469.679 1.216.364 1.891a7.977 7.977 0 0 1-.704 1.217c-.428.61-1.176.807-1.82.63l-1.102-.302c-.067-.019-.177-.011-.3.071a5.909 5.909 0 0 1-.668.386c-.133.066-.194.158-.211.224l-.29 1.106c-.168.646-.715 1.196-1.458 1.26a8.006 8.006 0 0 1-1.402 0c-.743-.064-1.289-.614-1.458-1.26l-.289-1.106c-.018-.066-.079-.158-.212-.224a5.738 5.738 0 0 1-.668-.386c-.123-.082-.233-.09-.299-.071l-1.103.303c-.644.176-1.392-.021-1.82-.63a8.12 8.12 0 0 1-.704-1.218c-.315-.675-.111-1.422.363-1.891l.815-.806c.05-.048.098-.147.088-.294a6.214 6.214 0 0 1 0-.772c.01-.147-.038-.246-.088-.294l-.815-.806C.635 6.045.431 5.298.746 4.623a7.92 7.92 0 0 1 .704-1.217c.428-.61 1.176-.807 1.82-.63l1.102.302c.067.019.177.011.3-.071.214-.143.437-.272.668-.386.133-.066.194-.158.211-.224l.29-1.106C6.009.645 6.556.095 7.299.03 7.53.01 7.764 0 8 0Zm-.571 1.525c-.036.003-.108.036-.137.146l-.289 1.105c-.147.561-.549.967-.998 1.189-.173.086-.34.183-.5.29-.417.278-.97.423-1.529.27l-1.103-.303c-.109-.03-.175.016-.195.045-.22.312-.412.644-.573.99-.014.031-.021.11.059.19l.815.806c.411.406.562.957.53 1.456a4.709 4.709 0 0 0 0 .582c.032.499-.119 1.05-.53 1.456l-.815.806c-.081.08-.073.159-.059.19.162.346.353.677.573.989.02.03.085.076.195.046l1.102-.303c.56-.153 1.113-.008 1.53.27.161.107.328.204.501.29.447.222.85.629.997 1.189l.289 1.105c.029.109.101.143.137.146a6.6 6.6 0 0 0 1.142 0c.036-.003.108-.036.137-.146l.289-1.105c.147-.561.549-.967.998-1.189.173-.086.34-.183.5-.29.417-.278.97-.423 1.529-.27l1.103.303c.109.029.175-.016.195-.045.22-.313.411-.644.573-.99.014-.031.021-.11-.059-.19l-.815-.806c-.411-.406-.562-.957-.53-1.456a4.709 4.709 0 0 0 0-.582c-.032-.499.119-1.05.53-1.456l.815-.806c.081-.08.073-.159.059-.19a6.464 6.464 0 0 0-.573-.989c-.02-.03-.085-.076-.195-.046l-1.102.303c-.56.153-1.113.008-1.53-.27a4.44 4.44 0 0 0-.501-.29c-.447-.222-.85-.629-.997-1.189l-.289-1.105c-.029-.11-.101-.143-.137-.146a6.6 6.6 0 0 0-1.142 0ZM11 8a3 3 0 1 1-6 0 3 3 0 0 1 6 0ZM9.5 8a1.5 1.5 0 1 0-3.001.001A1.5 1.5 0 0 0 9.5 8Z"></path></svg> Settings**. If you cannot see the "Settings" tab, select the **<svg version="1.1" width="16" height="16" viewBox="0 0 16 16" class="octicon octicon-kebab-horizontal" aria-label="More" role="img"><path d="M8 9a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3ZM1.5 9a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3Zm13 0a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3Z"></path></svg>** dropdown menu, then click **Settings**.
+    /* المرحلة الأولى: إنتِ تطلبين وأنا أنفّذ */
+    .step1-card {
+      position: relative;
+      z-index: 12;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 28px;
+      padding: 38px 44px;
+      border-radius: 28px;
+      background: rgba(255, 250, 252, 0.06);
+      border: 1.5px solid rgba(247, 184, 204, 0.34);
+      box-shadow: 0 22px 64px rgba(0, 0, 0, 0.48), 0 0 42px rgba(247, 184, 204, 0.09);
+      backdrop-filter: blur(10px);
+    }
 
-   ![Screenshot of a repository header showing the tabs. The "Settings" tab is highlighted by a dark orange outline.](/assets/images/help/repository/repo-actions-settings.png)
-7. In the "Code, planning, and automation" section of the sidebar, click **<svg version="1.1" width="16" height="16" viewBox="0 0 16 16" class="octicon octicon-browser" aria-label="browser" role="img"><path d="M0 2.75C0 1.784.784 1 1.75 1h12.5c.966 0 1.75.784 1.75 1.75v10.5A1.75 1.75 0 0 1 14.25 15H1.75A1.75 1.75 0 0 1 0 13.25ZM14.5 6h-13v7.25c0 .138.112.25.25.25h12.5a.25.25 0 0 0 .25-.25Zm-6-3.5v2h6V2.75a.25.25 0 0 0-.25-.25ZM5 2.5v2h2v-2Zm-3.25 0a.25.25 0 0 0-.25.25V4.5h2v-2Z"></path></svg> Pages**.
-8. Under "Build and deployment", under "Source", select **Deploy from a branch**.
-9. Under "Build and deployment", under "Branch", use the branch dropdown menu and select a publishing source.
-   ![Screenshot of Pages settings in a GitHub repository. A menu to select a branch for a publishing source, labeled "None," is outlined in dark orange.](/assets/images/help/pages/publishing-source-drop-down.png)
-10. Optionally, open the `README.md` file of your repository. The `README.md` file is where you will write the content for your site. You can edit the file or keep the default content for now.
-11. Visit `username.github.io` to view your new website. Note that it can take up to 10 minutes for changes to your site to publish after you push the changes to GitHub.
+    .step1-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
 
-## Changing the title and description
+    .step1-title {
+      margin: 0;
+      color: #fffafc;
+      font-size: clamp(26px, 4.4vw, 42px);
+      font-weight: 800;
+      text-shadow: 0 4px 20px rgba(244, 143, 177, 0.35);
+    }
 
-By default, the title of your site is `username.github.io`. You can change the title by editing the `_config.yml` file in your repository. You can also add a description for your site.
+    /* المرحلة الثانية: ظرف مقفل بالوسط بختم هيلو كيتي + رسالة أصغر تطلع بشويش */
+    .letter-stage {
+      position: relative;
+      z-index: 12;
+      width: min(460px, 92vw);
+      margin: auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+    }
 
-1. Click the **Code** tab of your repository.
+    .envelope-box {
+      cursor: pointer;
+      position: relative;
+      width: min(330px, 84vw);
+      height: 196px;
+      border-radius: 18px;
+      background: linear-gradient(165deg, #f8bfd0 0%, #ee9cb6 100%);
+      border: 3.5px solid #591d32;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.46), 0 0 34px rgba(247, 184, 204, 0.14);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      padding-bottom: 14px;
+      perspective: 950px;
+      transform-style: preserve-3d;
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.5s ease;
+    }
 
-2. In the file list, check whether `_config.yml` exists. If it does not exist, create a new file named `_config.yml`.
+    .envelope-box:not(.open):hover {
+      transform: translateY(-4px) scale(1.015);
+      box-shadow: 0 24px 58px rgba(244, 143, 177, 0.26);
+    }
 
-3. In the file list, click `_config.yml` to open the file.
+    .envelope-box.open {
+      cursor: default;
+    }
 
-4. Click <svg version="1.1" width="16" height="16" viewBox="0 0 16 16" class="octicon octicon-pencil" aria-label="The edit icon" role="img"><path d="M11.013 1.427a1.75 1.75 0 0 1 2.474 0l1.086 1.086a1.75 1.75 0 0 1 0 2.474l-8.61 8.61c-.21.21-.47.364-.756.445l-3.251.93a.75.75 0 0 1-.927-.928l.929-3.25c.081-.286.235-.547.445-.758l8.61-8.61Zm.176 4.823L9.75 4.81l-6.286 6.287a.253.253 0 0 0-.064.108l-.558 1.953 1.953-.558a.253.253 0 0 0 .108-.064Zm1.238-3.763a.25.25 0 0 0-.354 0L10.811 3.75l1.439 1.44 1.263-1.263a.25.25 0 0 0 0-.354Z"></path></svg> to edit the file.
+    .envelope-body-base {
+      position: absolute;
+      inset: 0;
+      border-radius: 14px;
+      background: linear-gradient(180deg, #f7b8cc 0%, #eb94b0 100%);
+      clip-path: polygon(0 36%, 50% 69%, 100% 36%, 100% 100%, 0 100%);
+      z-index: 2;
+      pointer-events: none;
+    }
 
-5. The `_config.yml` file already contains a line that specifies the theme for your site. Add a new line with `title:` followed by the title you want. Add a new line with `description:` followed by the description you want. For example:
+    .envelope-flap-wrap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 112px;
+      transform-origin: top center;
+      transition: transform 1.5s cubic-bezier(0.25, 1, 0.35, 1);
+      z-index: 3;
+      pointer-events: none;
+      filter: drop-shadow(0 3px 0 #591d32);
+    }
 
-   ```yaml
-   theme: jekyll-theme-minimal
-   title: Octocat's homepage
-   description: Bookmark this to keep an eye on my project updates!
-   ```
+    .envelope-flap {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(180deg, #ffd8e5 0%, #f5adc5 100%);
+      clip-path: polygon(0 0, 50% 100%, 100% 0);
+    }
 
-6. When you are finished editing the file, click **Commit changes**.
+    .envelope-box.open .envelope-flap-wrap {
+      transform: rotateX(176deg);
+    }
 
-## Next steps
+    .kitty-seal-wrap {
+      position: absolute;
+      top: 56%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 4;
+      pointer-events: none;
+      transition: opacity 0.65s ease, transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+      filter: drop-shadow(0 4px 10px rgba(89, 29, 50, 0.25));
+    }
 
-You've successfully created, personalized, and published your first GitHub Pages website, but there's so much more to explore! Here are some helpful resources for taking your next steps with GitHub Pages:
+    .envelope-box.open .kitty-seal-wrap {
+      opacity: 0;
+      transform: translate(-50%, -62%) scale(0.85);
+    }
 
-* [Adding content to your GitHub Pages site using Jekyll](/en/pages/setting-up-a-github-pages-site-with-jekyll/adding-content-to-your-github-pages-site-using-jekyll#about-content-in-jekyll-sites): This guide explains how to add additional pages to your site.
-* [Configuring a custom domain for your GitHub Pages site](/en/pages/configuring-a-custom-domain-for-your-github-pages-site): You can host your site on GitHub's `github.io` domain or your own custom domain.
+    .envelope-badge {
+      position: relative;
+      z-index: 4;
+      padding: 4px 14px;
+      border-radius: 999px;
+      background: rgba(255, 250, 252, 0.94);
+      color: #6b253d;
+      font-size: 13px;
+      font-weight: 800;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.14);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+
+    .envelope-hint {
+      position: relative;
+      z-index: 4;
+      margin-top: 5px;
+      color: #fffafc;
+      font-size: 13.5px;
+      font-weight: 700;
+      text-shadow: 0 2px 8px rgba(89, 29, 50, 0.45);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+
+    .envelope-box.open .envelope-badge,
+    .envelope-box.open .envelope-hint {
+      opacity: 0;
+      transform: translateY(-6px);
+      pointer-events: none;
+    }
+
+    .letter-card {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      padding: 18px 22px;
+      border-radius: 22px;
+      background: rgba(255, 250, 252, 0.085);
+      border: 1.5px solid rgba(247, 184, 204, 0.38);
+      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.48), 0 0 32px rgba(247, 184, 204, 0.09);
+      backdrop-filter: blur(12px);
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+      transform: translateY(-18px);
+      pointer-events: none;
+      transition:
+        max-height 1.8s cubic-bezier(0.25, 1, 0.35, 1) 0.55s,
+        opacity 1.45s cubic-bezier(0.25, 1, 0.35, 1) 0.65s,
+        transform 1.65s cubic-bezier(0.25, 1, 0.35, 1) 0.55s;
+    }
+
+    #step2-screen.revealed .letter-card {
+      max-height: 540px;
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    .letter-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(247, 184, 204, 0.22);
+    }
+
+    .letter-heading {
+      margin: 0;
+      color: #fffafc;
+      font-size: clamp(18px, 2.5vw, 22px);
+      font-weight: 800;
+    }
+
+    .letter-text {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      color: #f9eef3;
+      font-size: clamp(14px, 1.85vw, 15.8px);
+      line-height: 1.78;
+    }
+
+    .smooth-line {
+      margin: 0;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 1.25s cubic-bezier(0.25, 1, 0.35, 1), transform 1.35s cubic-bezier(0.25, 1, 0.35, 1);
+    }
+
+    #step2-screen.revealed .smooth-line:nth-child(1) {
+      opacity: 1;
+      transform: translateY(0);
+      transition-delay: 0.95s;
+    }
+
+    #step2-screen.revealed .smooth-line:nth-child(2) {
+      opacity: 1;
+      transform: translateY(0);
+      transition-delay: 1.35s;
+    }
+
+    #step2-screen.revealed .smooth-line:nth-child(3) {
+      opacity: 1;
+      transform: translateY(0);
+      transition-delay: 1.75s;
+    }
+
+    .letter-sign {
+      color: #fbc4d4;
+      font-weight: 700;
+      text-align: left;
+      margin-top: 2px !important;
+    }
+
+    .letter-footer {
+      display: flex;
+      justify-content: center;
+      margin-top: 2px;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 1.15s cubic-bezier(0.25, 1, 0.35, 1) 2.15s, transform 1.2s cubic-bezier(0.25, 1, 0.35, 1) 2.15s;
+    }
+
+    #step2-screen.revealed .letter-footer {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .kitty-canvas {
+      flex-shrink: 0;
+      animation: kittyFloat 2.6s ease-in-out infinite;
+      filter: drop-shadow(0 8px 18px rgba(244, 143, 177, 0.25));
+    }
+
+    @keyframes kittyFloat {
+      0%, 100% {
+        transform: translateY(0px) rotate(-2deg);
+      }
+      50% {
+        transform: translateY(-6px) rotate(2.5deg);
+      }
+    }
+
+    .next-btn {
+      cursor: pointer;
+      border: none;
+      padding: 10px 34px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 16.5px;
+      font-weight: 700;
+      color: #3b2830;
+      background: linear-gradient(135deg, #ffd1e0 0%, #f7a8c4 100%);
+      box-shadow: 0 10px 26px rgba(244, 143, 177, 0.35);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, filter 0.25s ease;
+    }
+    .next-btn:hover {
+      transform: translateY(-2px) scale(1.03);
+      box-shadow: 0 14px 30px rgba(244, 143, 177, 0.48);
+      filter: brightness(1.03);
+    }
+    .next-btn:active {
+      transform: translateY(1px) scale(0.99);
+    }
+  </style>
+</head>
+<body>
+  <!-- طبقة القلوب الوردية المتطايرة بنعومة وبدون توقف وقت الرسالة -->
+  <div id="letter-hearts-layer" class="letter-hearts-layer" aria-hidden="true"></div>
+
+  <!-- المرحلة 1 -->
+  <div id="step1-screen" class="overlay-screen">
+    <div class="step1-card">
+      <div class="step1-row">
+        <h1 class="step1-title">إنتِ تطلبين وأنا أنفّذ</h1>
+        <canvas class="kitty-canvas" data-kitty width="88" height="88"></canvas>
+      </div>
+      <button id="to-step2-btn" class="next-btn" type="button">التالي</button>
+    </div>
+  </div>
+
+  <!-- المرحلة 2: ظرف مقفل بالوسط بختم هيلو كيتي + رسالة أصغر تطلع بشويش -->
+  <div id="step2-screen" class="overlay-screen hidden">
+    <div class="letter-stage">
+      <div id="envelope-box" class="envelope-box" role="button" tabindex="0" aria-label="افتحي الرسالة">
+        <div class="envelope-flap-wrap">
+          <div class="envelope-flap"></div>
+        </div>
+        <div class="envelope-body-base"></div>
+        <div class="kitty-seal-wrap">
+          <canvas data-kitty width="58" height="58"></canvas>
+        </div>
+        <div class="envelope-badge">رسالة لكِ 💌</div>
+        <span class="envelope-hint">اضغطي لفتح الرسالة</span>
+      </div>
+
+      <div class="letter-card">
+        <div class="letter-top">
+          <h2 class="letter-heading">يا أغلى أخت</h2>
+          <canvas class="kitty-canvas" data-kitty width="48" height="48"></canvas>
+        </div>
+        <div class="letter-text">
+          <p class="smooth-line">
+            تدرين إن وجودك لحاله يزرع ورد في أي يوم يمر؟ مثل هيلو كيتي بفيونكتها اللطيفة، في ناس يدخلون حياتنا ويعطونها خفة وفرح من غير أي مجهود، وإنتِ أولهم.
+          </p>
+          <p class="smooth-line">
+            الورد يذبل، بس محبّتك ومعزّتك عندي ثابتة وما تتغيّر. خذي هالورد الصغير لأنه يشبه لطف قلبك، وإذا بغيتي أي شي ثاني إنتِ تطلبين وأنا أنفّذ.
+          </p>
+          <p class="smooth-line letter-sign">أحبك 🌸</p>
+        </div>
+        <div class="letter-footer">
+          <button id="to-flowers-btn" class="next-btn" type="button">التالي</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <canvas id="scene"></canvas>
+
+  <script>
+    const step1Screen = document.getElementById('step1-screen');
+    const step2Screen = document.getElementById('step2-screen');
+    const letterHeartsLayer = document.getElementById('letter-hearts-layer');
+    const envelopeBox = document.getElementById('envelope-box');
+    const toStep2Btn = document.getElementById('to-step2-btn');
+    const toFlowersBtn = document.getElementById('to-flowers-btn');
+
+    function createSoftPinkHearts() {
+      const palette = ['#f9b8ce', '#f59ab9', '#ffc7da', '#f384ab'];
+      const count = 24;
+      letterHeartsLayer.innerHTML = '';
+
+      for (let i = 0; i < count; i++) {
+        const heart = document.createElement('div');
+        heart.className = 'floating-pink-heart';
+
+        const dur = (9.5 + (i % 5) * 1.4).toFixed(2);
+        const x = (4 + ((i * 37) % 92)).toFixed(1) + '%';
+        const size = (15 + (i % 4) * 4).toFixed(0) + 'px';
+        const delay = (-((i / count) * parseFloat(dur))).toFixed(2) + 's';
+        const driftX = (((i % 2 === 0 ? 1 : -1) * (14 + (i % 3) * 8))).toFixed(0) + 'px';
+        const peakOpacity = (0.55 + (i % 3) * 0.12).toFixed(2);
+        const color = palette[i % palette.length];
+
+        heart.style.setProperty('--x', x);
+        heart.style.setProperty('--size', size);
+        heart.style.setProperty('--dur', dur + 's');
+        heart.style.setProperty('--delay', delay);
+        heart.style.setProperty('--drift-x', driftX);
+        heart.style.setProperty('--peak-opacity', peakOpacity);
+
+        heart.innerHTML = `
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 20.5C12 20.5 3.5 14.8 3.5 8.7C3.5 6.1 5.6 4 8.2 4C9.9 4 11.3 4.9 12 6.2C12.7 4.9 14.1 4 15.8 4C18.4 4 20.5 6.1 20.5 8.7C20.5 14.8 12 20.5 12 20.5Z"
+              fill="${color}" stroke="#7a2c47" stroke-width="1.5" stroke-linejoin="round"/>
+          </svg>
+        `;
+        letterHeartsLayer.appendChild(heart);
+      }
+    }
+    createSoftPinkHearts();
+
+    const canvas = document.getElementById('scene');
+    const ctx = canvas.getContext('2d');
+
+    function resizeScene() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    resizeScene();
+    window.addEventListener('resize', resizeScene);
+
+    const stars = Array.from({ length: 85 }, (_, i) => {
+      const s1 = Math.sin(i * 91.3458) * 47458.5453;
+      const s2 = Math.sin(i * 47.1523 + 13.7) * 29384.1234;
+      const rx = s1 - Math.floor(s1);
+      const ry = s2 - Math.floor(s2);
+      return {
+        x: rx,
+        y: ry * 0.9,
+        r: 1.0 + (i % 3) * 0.45,
+        phase: i * 0.7,
+        speed: 2.0 + (i % 4) * 0.5
+      };
+    });
+
+    const glows = Array.from({ length: 12 }, (_, i) => ({
+      xOff: -180 + (i / 11) * 360,
+      yOff: -55 - (i % 4) * 45,
+      r: 4.5 + (i % 3) * 2,
+      phase: i * 0.8,
+      speed: 1.5 + (i % 3) * 0.4
+    }));
+
+    const tallBlades = [
+      { dx: -235, h: 245, curve: -66, w: 11, phase: 0.2,  growDelay: 0.12 },
+      { dx: -200, h: 325, curve: -46, w: 13, phase: 1.1,  growDelay: 0.28 },
+      { dx: -168, h: 205, curve: -52, w: 10, phase: 2.0,  growDelay: 0.44 },
+      { dx: -145, h: 145, curve: -30, w: 8,  phase: 0.7,  growDelay: 0.58 },
+      { dx: 155,  h: 195, curve: 46,  w: 10, phase: 1.4,  growDelay: 0.22 },
+      { dx: 192,  h: 280, curve: 56,  w: 12, phase: 2.3,  growDelay: 0.36 },
+      { dx: 228,  h: 215, curve: 65,  w: 11, phase: 0.5,  growDelay: 0.50 },
+      { dx: 125,  h: 160, curve: 74,  w: 9,  phase: 1.9,  growDelay: 0.64 },
+      { dx: -75,  h: 200, curve: -84, w: 10, phase: 1.0,  growDelay: 0.34 },
+      { dx: 65,   h: 190, curve: 92,  w: 10, phase: 2.5,  growDelay: 0.42 }
+    ];
+
+    const shortTufts = Array.from({ length: 28 }, (_, i) => ({
+      dx: -240 + i * 18,
+      h: 36 + (i % 4) * 13,
+      curve: ((i % 5) - 2) * 14,
+      phase: i * 0.45,
+      growDelay: (i % 7) * 0.1
+    }));
+
+    const flowers = [
+      { dx: -138, yTop: 185, scale: 0.96, tilt: -0.20, phase: 0.1, growDelay: 0.75 },
+      { dx: -92,  yTop: 235, scale: 1.08, tilt: -0.14, phase: 0.3, growDelay: 1.05 },
+      { dx: -46,  yTop: 195, scale: 1.02, tilt: -0.08, phase: 0.8, growDelay: 1.35 },
+      { dx: -8,   yTop: 300, scale: 1.14, tilt: 0.0,   phase: 1.2, growDelay: 1.65 },
+      { dx: -4,   yTop: 240, scale: 1.18, tilt: 0.02,  phase: 2.1, growDelay: 1.95 },
+      { dx: 52,   yTop: 190, scale: 1.02, tilt: 0.09,  phase: 2.5, growDelay: 2.25 },
+      { dx: 96,   yTop: 245, scale: 1.14, tilt: 0.16,  phase: 2.9, growDelay: 2.55 },
+      { dx: 138,  yTop: 205, scale: 1.04, tilt: 0.21,  phase: 3.3, growDelay: 2.85 }
+    ];
+
+    const floatingKitties = [
+      { xOff: -235, yOff: -275, size: 19, hasTwin: true,  phase: 0.2 },
+      { xOff: -255, yOff: -105, size: 14, hasTwin: false, phase: 1.5 },
+      { xOff: 245,  yOff: -180, size: 14, hasTwin: false, phase: 2.4 }
+    ];
+
+    const risingKitties = Array.from({ length: 14 }, (_, i) => ({
+      xOff: -230 + (i / 13) * 460,
+      startOffset: i / 14,
+      size: 11 + (i % 3) * 2.5,
+      cycleDuration: 6.0 + (i % 4) * 1.0,
+      swayAmp: 20 + (i % 3) * 7,
+      phase: i * 0.85
+    }));
+
+    function smoothstep(edge0, edge1, x) {
+      const t = Math.max(0, Math.min(1, (x - edge0) / (edge1 - edge0)));
+      return t * t * (3 - 2 * t);
+    }
+
+    function getSproutGrowth(time, delay, duration = 2.2) {
+      const t = Math.max(0, Math.min(1, (time - delay) / duration));
+      const quinticEase = t * t * t * (t * (t * 6 - 15) + 10);
+      const subtleBreath = 1 + Math.sin(time * 1.4 + delay * 4) * 0.012 * quinticEase;
+      return quinticEase * subtleBreath;
+    }
+
+    function drawBlade(baseX, baseY, h, curve, w, sway, growth = 1) {
+      if (growth <= 0.005) return;
+      const alpha = smoothstep(0, 0.18, growth);
+      const gh = h * growth;
+      const gCurve = curve * Math.pow(growth, 0.9);
+      const gSway = sway * growth;
+      const gw = w * (0.25 + 0.75 * smoothstep(0, 0.35, growth));
+
+      const tipX = baseX + gCurve + gSway;
+      const tipY = baseY - gh;
+      const c1X = baseX + gCurve * 0.25;
+      const c1Y = baseY - gh * 0.48;
+      const c2X = baseX + gCurve * 0.78 + gSway * 0.65;
+      const c2Y = baseY - gh * 0.84;
+
+      const grad = ctx.createLinearGradient(baseX, baseY, tipX, tipY);
+      grad.addColorStop(0, '#0d2919');
+      grad.addColorStop(0.55, '#1e6138');
+      grad.addColorStop(1, '#3fa35e');
+
+      ctx.save();
+      ctx.globalAlpha = alpha;
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.moveTo(baseX - gw / 2, baseY);
+      ctx.bezierCurveTo(c1X - gw * 0.4, c1Y, c2X - gw * 0.15, c2Y, tipX, tipY);
+      ctx.bezierCurveTo(c2X + gw * 0.15, c2Y, c1X + gw * 0.4, c1Y, baseX + gw / 2, baseY);
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function drawFernBranch(startX, startY, endX, endY, leafPairs, leafSize, sway, s, growth = 1) {
+      if (growth <= 0.005) return;
+      const alpha = smoothstep(0, 0.18, growth);
+      const ex = startX + (endX - startX) * growth + sway * growth;
+      const ey = startY + (endY - startY) * growth;
+
+      ctx.save();
+      ctx.globalAlpha = alpha;
+      ctx.strokeStyle = '#184d2c';
+      ctx.lineWidth = 3.8 * s * (0.35 + 0.65 * growth);
+      ctx.beginPath();
+      ctx.moveTo(startX, startY);
+      ctx.quadraticCurveTo((startX + ex) / 2, (startY + ey) / 2 - 10 * s * growth, ex, ey);
+      ctx.stroke();
+
+      const visiblePairs = Math.floor(leafPairs * growth);
+      for (let i = 1; i <= visiblePairs; i++) {
+        const t = i / (leafPairs + 0.5);
+        const leafPop = smoothstep((i - 1) / leafPairs, Math.min(1, (i + 0.5) / leafPairs), growth);
+        const px = startX + (ex - startX) * t;
+        const py = startY + (ey - startY) * t - Math.sin(t * Math.PI) * 8 * s * growth;
+        const angle = Math.atan2(ey - startY, ex - startX);
+        const scale = (1 - t * 0.35) * leafSize * s * leafPop;
+
+        if (scale <= 0.02) continue;
+
+        [-1, 1].forEach(side => {
+          ctx.save();
+          ctx.translate(px, py);
+          ctx.rotate(angle + side * 0.85 + sway * 0.003);
+          const g = ctx.createLinearGradient(0, 0, scale * 22, 0);
+          g.addColorStop(0, '#133d23');
+          g.addColorStop(1, '#2f824a');
+          ctx.fillStyle = g;
+          ctx.beginPath();
+          ctx.ellipse(scale * 11, 0, scale * 11, scale * 5.2, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        });
+      }
+      ctx.restore();
+    }
+
+    function drawSideCupFlower(cx, baseY, flower, time, s) {
+      const growth = getSproutGrowth(time, flower.growDelay, 4.2);
+      if (growth <= 0.005) return;
+
+      const alpha = smoothstep(0, 0.25, growth);
+      const stemGrowth = Math.min(1, growth / 0.76);
+      const bloomGrowth = smoothstep(0.52, 1.0, growth);
+
+      const sway = Math.sin(time * 2.1 + flower.phase) * 15 * s * growth;
+      const pulse = 1 + Math.sin(time * 2.4 + flower.phase) * 0.03 * bloomGrowth;
+      const currentHeight = flower.yTop * s * stemGrowth;
+      const topX = cx + flower.dx * s * stemGrowth + sway;
+      const topY = baseY - currentHeight;
+      const stemBaseX = cx + flower.dx * 0.35 * s;
+      const fScale = flower.scale * s;
+
+      ctx.save();
+      ctx.globalAlpha = alpha;
+
+      ctx.strokeStyle = '#267542';
+      ctx.lineWidth = 5.4 * fScale * (0.45 + 0.55 * stemGrowth);
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(stemBaseX, baseY);
+      ctx.quadraticCurveTo(stemBaseX + sway * 0.45, (baseY + topY) / 2, topX, topY + 6 * s * stemGrowth);
+      ctx.stroke();
+
+      [0.32, 0.52, 0.72].forEach((pos, idx) => {
+        if (stemGrowth < pos) return;
+        const leafScale = smoothstep(pos, Math.min(1, pos + 0.32), stemGrowth);
+        const lx = stemBaseX + (topX - stemBaseX) * (pos / stemGrowth);
+        const ly = baseY - currentHeight * (pos / stemGrowth);
+        const dir = idx % 2 === 0 ? -1 : 1;
+        ctx.save();
+        ctx.translate(lx, ly);
+        ctx.rotate(dir * 0.65 + sway * 0.01);
+        ctx.scale(leafScale, leafScale);
+        const lg = ctx.createLinearGradient(0, 0, dir * 44 * fScale, -10 * fScale);
+        lg.addColorStop(0, '#164728');
+        lg.addColorStop(1, '#369454');
+        ctx.fillStyle = lg;
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.quadraticCurveTo(dir * 22 * fScale, -16 * fScale, dir * 44 * fScale, -4 * fScale);
+        ctx.quadraticCurveTo(dir * 22 * fScale, 14 * fScale, 0, 0);
+        ctx.fill();
+        ctx.restore();
+      });
+
+      if (bloomGrowth > 0.005) {
+        const bloomScale = (0.35 + bloomGrowth * 0.65) * pulse;
+        ctx.translate(topX, topY);
+        ctx.rotate(flower.tilt + sway * 0.01);
+        ctx.scale(fScale * bloomScale, fScale * bloomScale);
+
+        ctx.fillStyle = '#e59ab0';
+        ctx.beginPath();
+        ctx.ellipse(0, -3, 33, 14, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = '#d9829b';
+        ctx.beginPath();
+        ctx.ellipse(-18, -10, 18.5, 12, -0.35, 0, Math.PI * 2);
+        ctx.ellipse(18, -10, 18.5, 12, 0.35, 0, Math.PI * 2);
+        ctx.ellipse(0, -14, 16.5, 12, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = '#c46c86';
+        ctx.beginPath();
+        ctx.ellipse(0, -3, 25, 9.5, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        const frontGrad = ctx.createLinearGradient(0, -9, 0, 15);
+        frontGrad.addColorStop(0, '#fbc4d4');
+        frontGrad.addColorStop(1, '#f095b0');
+        ctx.fillStyle = frontGrad;
+
+        ctx.beginPath();
+        ctx.ellipse(-26, -2, 20, 10.5, 0.25, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.ellipse(26, -2, 20, 10.5, -0.25, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.ellipse(0, 4, 22, 11, 0, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      ctx.restore();
+    }
+
+    function drawCuteHeart(x, y, size, alpha = 1, rot = 0, fill = '#f48fb1', stroke = '#d998ad') {
+      if (alpha <= 0.01) return;
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(rot);
+      ctx.globalAlpha = alpha;
+      ctx.lineJoin = 'round';
+      ctx.lineCap = 'round';
+
+      ctx.fillStyle = fill;
+      ctx.strokeStyle = stroke;
+      ctx.lineWidth = Math.max(1.1, size * 0.14);
+
+      ctx.beginPath();
+      ctx.moveTo(0, size * 0.35);
+      ctx.bezierCurveTo(-size * 0.75, -size * 0.25, -size * 0.5, -size * 0.85, 0, -size * 0.35);
+      ctx.bezierCurveTo(size * 0.5, -size * 0.85, size * 0.75, -size * 0.25, 0, size * 0.35);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.restore();
+    }
+
+    function drawHelloKittyFace(x, y, size, alpha = 1, rot = 0) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(rot);
+      ctx.globalAlpha = alpha;
+
+      const r = size * 0.58;
+      const outlinePink = '#d998ad';
+      const bowPink = '#f7b8cc';
+      const cheekPink = 'rgba(247, 168, 196, 0.35)';
+      const darkBrown = '#3b2830';
+      const noseYellow = '#f6df7e';
+
+      ctx.lineJoin = 'round';
+      ctx.lineCap = 'round';
+
+      ctx.fillStyle = '#fffafc';
+      ctx.strokeStyle = outlinePink;
+      ctx.lineWidth = Math.max(1.3, size * 0.085);
+
+      ctx.beginPath();
+      ctx.ellipse(-r * 0.72, -r * 0.68, r * 0.27, r * 0.38, -0.45, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.ellipse(r * 0.72, -r * 0.68, r * 0.27, r * 0.38, 0.45, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.moveTo(-r * 0.96, r * 0.08);
+      ctx.bezierCurveTo(-r * 1.02, -r * 0.56, -r * 0.35, -r * 0.78, 0, -r * 0.72);
+      ctx.bezierCurveTo(r * 0.35, -r * 0.78, r * 1.02, -r * 0.56, r * 0.96, r * 0.08);
+      ctx.bezierCurveTo(r * 0.92, r * 0.66, r * 0.35, r * 0.78, 0, r * 0.76);
+      ctx.bezierCurveTo(-r * 0.35, r * 0.78, -r * 0.92, r * 0.66, -r * 0.96, r * 0.08);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = cheekPink;
+      ctx.beginPath();
+      ctx.ellipse(-r * 0.58, r * 0.32, r * 0.24, r * 0.14, 0, 0, Math.PI * 2);
+      ctx.ellipse(r * 0.58, r * 0.32, r * 0.24, r * 0.14, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.save();
+      ctx.translate(r * 0.62, -r * 0.58);
+      ctx.rotate(-0.22);
+      ctx.fillStyle = bowPink;
+      ctx.strokeStyle = outlinePink;
+      ctx.lineWidth = Math.max(1.2, size * 0.08);
+
+      ctx.beginPath();
+      ctx.ellipse(-r * 0.32, -r * 0.04, r * 0.28, r * 0.22, -0.35, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.ellipse(r * 0.32, 0.04 * r, r * 0.28, r * 0.22, 0.35, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.arc(0, 0, r * 0.14, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      ctx.restore();
+
+      ctx.fillStyle = darkBrown;
+      ctx.beginPath();
+      ctx.ellipse(-r * 0.36, r * 0.14, r * 0.095, r * 0.145, 0, 0, Math.PI * 2);
+      ctx.ellipse(r * 0.36, r * 0.14, r * 0.095, r * 0.145, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = noseYellow;
+      ctx.beginPath();
+      ctx.ellipse(0, r * 0.25, r * 0.13, r * 0.08, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.strokeStyle = darkBrown;
+      ctx.lineWidth = Math.max(0.9, size * 0.055);
+      [-1, 1].forEach(side => {
+        for (let k = -1; k <= 1; k++) {
+          const yStart = r * (0.04 + k * 0.16);
+          const yEnd = yStart + r * (0.08 + k * 0.04);
+          ctx.beginPath();
+          ctx.moveTo(side * r * 0.74, yStart);
+          ctx.lineTo(side * r * 1.02, yEnd);
+          ctx.stroke();
+        }
+      });
+
+      ctx.restore();
+    }
+
+    function renderOverlayKitties() {
+      document.querySelectorAll('[data-kitty]').forEach(c => {
+        const kCtx = c.getContext('2d');
+        kCtx.clearRect(0, 0, c.width, c.height);
+        const r = c.width * 0.36;
+        const outlinePink = '#591d32';
+        const bowPink = '#f58fb2';
+        const cheekPink = 'rgba(247, 168, 196, 0.42)';
+        const darkBrown = '#3b2830';
+        const noseYellow = '#f6df7e';
+
+        kCtx.save();
+        kCtx.translate(c.width / 2, c.height / 2 + 2);
+        kCtx.lineJoin = 'round';
+        kCtx.lineCap = 'round';
+
+        kCtx.fillStyle = '#fffafc';
+        kCtx.strokeStyle = outlinePink;
+        kCtx.lineWidth = Math.max(1.6, r * 0.085);
+
+        kCtx.beginPath();
+        kCtx.ellipse(-r * 0.70, -r * 0.66, r * 0.26, r * 0.37, -0.45, 0, Math.PI * 2);
+        kCtx.fill();
+        kCtx.stroke();
+
+        kCtx.beginPath();
+        kCtx.ellipse(r * 0.70, -r * 0.66, r * 0.26, r * 0.37, 0.45, 0, Math.PI * 2);
+        kCtx.fill();
+        kCtx.stroke();
+
+        kCtx.beginPath();
+        kCtx.moveTo(-r * 0.96, r * 0.08);
+        kCtx.bezierCurveTo(-r * 1.02, -r * 0.56, -r * 0.35, -r * 0.78, 0, -r * 0.72);
+        kCtx.bezierCurveTo(r * 0.35, -r * 0.78, r * 1.02, -r * 0.56, r * 0.96, r * 0.08);
+        kCtx.bezierCurveTo(r * 0.92, r * 0.66, r * 0.35, r * 0.78, 0, r * 0.76);
+        kCtx.bezierCurveTo(-r * 0.35, r * 0.78, -r * 0.92, r * 0.66, -r * 0.96, r * 0.08);
+        kCtx.closePath();
+        kCtx.fill();
+        kCtx.stroke();
+
+        kCtx.fillStyle = cheekPink;
+        kCtx.beginPath();
+        kCtx.ellipse(-r * 0.56, r * 0.30, r * 0.22, r * 0.13, 0, 0, Math.PI * 2);
+        kCtx.ellipse(r * 0.56, r * 0.30, r * 0.22, r * 0.13, 0, 0, Math.PI * 2);
+        kCtx.fill();
+
+        kCtx.save();
+        kCtx.translate(r * 0.64, -r * 0.54);
+        kCtx.rotate(-0.22);
+        kCtx.fillStyle = bowPink;
+        kCtx.strokeStyle = outlinePink;
+        kCtx.lineWidth = Math.max(1.4, r * 0.075);
+
+        kCtx.beginPath();
+        kCtx.ellipse(-r * 0.33, -r * 0.04, r * 0.26, r * 0.21, -0.35, 0, Math.PI * 2);
+        kCtx.fill();
+        kCtx.stroke();
+
+        kCtx.beginPath();
+        kCtx.ellipse(r * 0.33, 0.04 * r, r * 0.26, r * 0.21, 0.35, 0, Math.PI * 2);
+        kCtx.fill();
+        kCtx.stroke();
+
+        kCtx.beginPath();
+        kCtx.arc(0, 0, r * 0.14, 0, Math.PI * 2);
+        kCtx.fill();
+        kCtx.stroke();
+        kCtx.restore();
+
+        kCtx.fillStyle = darkBrown;
+        kCtx.beginPath();
+        kCtx.ellipse(-r * 0.36, r * 0.14, r * 0.095, r * 0.145, 0, 0, Math.PI * 2);
+        kCtx.ellipse(r * 0.36, r * 0.14, r * 0.095, r * 0.145, 0, 0, Math.PI * 2);
+        kCtx.fill();
+
+        kCtx.fillStyle = noseYellow;
+        kCtx.beginPath();
+        kCtx.ellipse(0, r * 0.25, r * 0.13, r * 0.08, 0, 0, Math.PI * 2);
+        kCtx.fill();
+
+        kCtx.strokeStyle = darkBrown;
+        kCtx.lineWidth = Math.max(1.0, r * 0.048);
+        [-1, 1].forEach(side => {
+          for (let k = -1; k <= 1; k++) {
+            const yStart = r * (0.04 + k * 0.16);
+            const yEnd = yStart + r * (0.08 + k * 0.04);
+            kCtx.beginPath();
+            kCtx.moveTo(side * r * 0.74, yStart);
+            kCtx.lineTo(side * r * 1.02, yEnd);
+            kCtx.stroke();
+          }
+        });
+
+        kCtx.restore();
+      });
+    }
+    renderOverlayKitties();
+
+    function drawSpeechBubble(x, y, alpha, scale, time) {
+      if (alpha <= 0.01) return;
+
+      ctx.save();
+      ctx.globalAlpha = alpha;
+      ctx.translate(x, y);
+      ctx.scale(scale, scale);
+
+      const w = 114;
+      const h = 36;
+      const rad = 15;
+      const outlinePink = '#d998ad';
+      const darkBrown = '#3b2830';
+
+      ctx.lineJoin = 'round';
+      ctx.lineCap = 'round';
+
+      ctx.fillStyle = '#fffafc';
+      ctx.strokeStyle = outlinePink;
+      ctx.lineWidth = 2;
+
+      ctx.beginPath();
+      ctx.moveTo(-w / 2 + rad, -h / 2);
+      ctx.lineTo(w / 2 - rad, -h / 2);
+      ctx.quadraticCurveTo(w / 2, -h / 2, w / 2, -h / 2 + rad);
+      ctx.lineTo(w / 2, h / 2 - rad);
+      ctx.quadraticCurveTo(w / 2, h / 2, w / 2 - rad, h / 2);
+      ctx.lineTo(-w / 2 + 22, h / 2);
+      ctx.lineTo(-w / 2 + 7, h / 2 + 8);
+      ctx.lineTo(-w / 2 + 12, h / 2);
+      ctx.lineTo(-w / 2 + rad, h / 2);
+      ctx.quadraticCurveTo(-w / 2, h / 2, -w / 2, h / 2 - rad);
+      ctx.lineTo(-w / 2, -h / 2 + rad);
+      ctx.quadraticCurveTo(-w / 2, -h / 2, -w / 2 + rad, -h / 2);
+      ctx.closePath();
+
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = darkBrown;
+      ctx.font = 'bold 13.5px "Trebuchet MS", "Segoe UI", sans-serif';
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('I love u', -w / 2 + 16, 1);
+
+      const heartBeat = 1 + Math.sin(time * 5.2) * 0.12;
+      drawCuteHeart(w / 2 - 20, 1.5, 13 * heartBeat, 1, Math.sin(time * 3) * 0.12, '#f48fb1', outlinePink);
+
+      ctx.restore();
+    }
+
+    function drawPeekingKitty(time) {
+      const r = 46;
+      const outlinePink = '#d998ad';
+      const bowPink = '#f7b8cc';
+      const cheekPink = 'rgba(247, 168, 196, 0.35)';
+      const darkBrown = '#3b2830';
+      const noseYellow = '#f6df7e';
+
+      const cycle = (time % 6.8) / 6.8;
+      const enter = smoothstep(0.06, 0.28, cycle);
+      const exit = 1 - smoothstep(0.72, 0.94, cycle);
+      const popUp = Math.max(0, Math.min(1, enter * exit));
+
+      const taskbarOffset = 46;
+      const edgeY = canvas.height - taskbarOffset;
+      const baseX = Math.max(92, Math.min(136, canvas.width * 0.12));
+
+      const hiddenOffset = r * 1.18;
+      const emergedOffset = r * 0.22;
+      const baseY = edgeY + hiddenOffset - popUp * (hiddenOffset - emergedOffset) + Math.sin(time * 2.0) * 1.0;
+      const rot = Math.sin(time * 1.8) * 0.025;
+      const alpha = Math.min(1, popUp * 1.45);
+
+      ctx.save();
+
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(0, 0, canvas.width, edgeY + r * 0.92);
+      ctx.clip();
+
+      ctx.globalAlpha = alpha;
+      ctx.lineJoin = 'round';
+      ctx.lineCap = 'round';
+
+      ctx.save();
+      ctx.translate(baseX, baseY);
+      ctx.rotate(rot);
+
+      const strokeW = Math.max(2.1, r * 0.095);
+
+      ctx.fillStyle = '#fffafc';
+      ctx.strokeStyle = outlinePink;
+      ctx.lineWidth = strokeW;
+
+      ctx.beginPath();
+      ctx.ellipse(-r * 0.70, -r * 0.66, r * 0.26, r * 0.37, -0.45, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.ellipse(r * 0.70, -r * 0.66, r * 0.26, r * 0.37, 0.45, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.moveTo(-r * 0.96, r * 0.08);
+      ctx.bezierCurveTo(-r * 1.02, -r * 0.56, -r * 0.35, -r * 0.78, 0, -r * 0.72);
+      ctx.bezierCurveTo(r * 0.35, -r * 0.78, r * 1.02, -r * 0.56, r * 0.96, r * 0.08);
+      ctx.bezierCurveTo(r * 0.92, r * 0.64, r * 0.35, r * 0.74, 0, r * 0.72);
+      ctx.bezierCurveTo(-r * 0.35, r * 0.74, -r * 0.92, r * 0.64, -r * 0.96, r * 0.08);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      const leftWave = Math.sin(time * 4.2) * 0.09;
+      const rightWave = Math.cos(time * 4.2) * 0.09;
+
+      ctx.save();
+      ctx.translate(-r * 0.45, r * 0.66);
+      ctx.rotate(-0.22 + leftWave);
+      ctx.fillStyle = '#fffafc';
+      ctx.strokeStyle = outlinePink;
+      ctx.lineWidth = strokeW;
+      ctx.beginPath();
+      ctx.ellipse(0, 0, r * 0.28, r * 0.19, -0.22, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      ctx.restore();
+
+      ctx.save();
+      ctx.translate(r * 0.45, r * 0.66);
+      ctx.rotate(0.22 + rightWave);
+      ctx.fillStyle = '#fffafc';
+      ctx.strokeStyle = outlinePink;
+      ctx.lineWidth = strokeW;
+      ctx.beginPath();
+      ctx.ellipse(0, 0, r * 0.28, r * 0.19, 0.22, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      ctx.restore();
+
+      ctx.fillStyle = cheekPink;
+      ctx.beginPath();
+      ctx.ellipse(-r * 0.56, r * 0.3, r * 0.22, r * 0.13, 0, 0, Math.PI * 2);
+      ctx.ellipse(r * 0.56, r * 0.3, r * 0.22, r * 0.13, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.save();
+      ctx.translate(r * 0.64, -r * 0.54);
+      ctx.rotate(-0.22);
+      ctx.fillStyle = bowPink;
+      ctx.strokeStyle = outlinePink;
+      ctx.lineWidth = Math.max(1.5, r * 0.08);
+
+      ctx.beginPath();
+      ctx.ellipse(-r * 0.33, -r * 0.04, r * 0.26, r * 0.21, -0.35, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.ellipse(r * 0.33, 0.04 * r, r * 0.26, r * 0.21, 0.35, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.arc(0, 0, r * 0.14, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      ctx.restore();
+
+      ctx.fillStyle = darkBrown;
+      ctx.beginPath();
+      ctx.ellipse(-r * 0.36, r * 0.14, r * 0.095, r * 0.145, 0, 0, Math.PI * 2);
+      ctx.ellipse(r * 0.36, r * 0.14, r * 0.095, r * 0.145, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = noseYellow;
+      ctx.beginPath();
+      ctx.ellipse(0, r * 0.25, r * 0.13, r * 0.08, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.strokeStyle = darkBrown;
+      ctx.lineWidth = Math.max(1.1, r * 0.055);
+      [-1, 1].forEach(side => {
+        for (let k = -1; k <= 1; k++) {
+          const yStart = r * (0.04 + k * 0.16);
+          const yEnd = yStart + r * (0.08 + k * 0.04);
+          ctx.beginPath();
+          ctx.moveTo(side * r * 0.74, yStart);
+          ctx.lineTo(side * r * 1.02, yEnd);
+          ctx.stroke();
+        }
+      });
+
+      ctx.restore();
+      ctx.restore();
+
+      const bubbleVisibility = smoothstep(0.18, 0.34, cycle) * (1 - smoothstep(0.72, 0.88, cycle));
+      const bubbleAlpha = Math.max(0, Math.min(1, bubbleVisibility));
+      const bubbleScale = 0.85 + bubbleAlpha * 0.15 + Math.sin(time * 2.4) * 0.02;
+      const bubbleX = baseX + r * 1.18;
+      const bubbleY = baseY - r * 1.15 + Math.sin(time * 2.0) * 1.8;
+
+      drawSpeechBubble(bubbleX, bubbleY, bubbleAlpha, bubbleScale, time);
+
+      const heartProgress = (cycle * 1.4) % 1;
+      const floatingHeartAlpha = bubbleAlpha * Math.sin(heartProgress * Math.PI);
+      const floatingHeartX = bubbleX + r * 0.72 + Math.sin(time * 3.2) * 5;
+      const floatingHeartY = bubbleY - 20 - heartProgress * 18;
+      drawCuteHeart(floatingHeartX, floatingHeartY, 13, floatingHeartAlpha, Math.sin(time * 2.5) * 0.2, '#f9c7d8', outlinePink);
+
+      ctx.restore();
+    }
+
+    function drawFloatingKitties(cx, groundY, time, s) {
+      for (const item of floatingKitties) {
+        const floatY = Math.sin(time * 2.2 + item.phase) * 16;
+        const floatX = Math.cos(time * 1.7 + item.phase) * 10;
+        const pulse = 1 + Math.sin(time * 2.5 + item.phase) * 0.07;
+        const x = cx + item.xOff * s + floatX;
+        const y = groundY + item.yOff * s + floatY;
+        const sz = item.size * s * pulse;
+
+        if (item.hasTwin) {
+          const x2 = x - sz * 0.85;
+          const y2 = y + sz * 1.55;
+          drawHelloKittyFace(x2, y2, sz * 0.85, 0.92, Math.sin(time * 1.8 + item.phase) * 0.14);
+        }
+
+        drawHelloKittyFace(x, y, sz, 1, Math.sin(time * 2.0 + item.phase) * 0.16);
+      }
+    }
+
+    function drawRisingKitties(cx, time, s) {
+      for (const h of risingKitties) {
+        const progress = ((time / h.cycleDuration) + h.startOffset) % 1;
+        const y = canvas.height * (0.94 - progress * 0.84);
+        const x = cx + h.xOff * s + Math.sin(time * 2.5 + h.phase) * h.swayAmp;
+        const fade = Math.sin(progress * Math.PI);
+        const alpha = Math.max(0.35, fade);
+        const rot = Math.sin(time * 2.8 + h.phase) * 0.18;
+        drawHelloKittyFace(x, y, h.size * s * 0.85, alpha, rot);
+      }
+    }
+
+    let sceneStarted = false;
+    let sceneStartTime = 0;
+
+    toStep2Btn.addEventListener('click', () => {
+      envelopeBox.classList.remove('open');
+      step2Screen.classList.remove('revealed');
+      step1Screen.classList.add('hidden');
+      step2Screen.classList.remove('hidden');
+      letterHeartsLayer.classList.add('active');
+    });
+
+    function openEnvelope() {
+      if (envelopeBox.classList.contains('open')) return;
+      envelopeBox.classList.add('open');
+      letterHeartsLayer.classList.add('active');
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          step2Screen.classList.add('revealed');
+        });
+      });
+    }
+
+    envelopeBox.addEventListener('click', openEnvelope);
+    envelopeBox.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openEnvelope();
+      }
+    });
+
+    toFlowersBtn.addEventListener('click', () => {
+      letterHeartsLayer.classList.remove('active');
+      step2Screen.classList.add('hidden');
+      sceneStarted = true;
+      sceneStartTime = performance.now();
+    });
+
+    function render(now) {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      const time = sceneStarted ? (now - sceneStartTime) / 1000 : 0;
+      const sceneScale = Math.max(1.48, Math.min(canvas.width / 710, canvas.height / 465));
+      const cx = canvas.width / 2;
+      const groundY = canvas.height * 0.99;
+
+      for (const st of stars) {
+        const a = 0.25 + 0.7 * ((Math.sin(time * st.speed + st.phase) + 1) / 2);
+        ctx.fillStyle = `rgba(255, 255, 255, ${a})`;
+        ctx.beginPath();
+        ctx.arc(st.x * canvas.width, st.y * canvas.height, st.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      for (const f of glows) {
+        const pulse = 0.22 + 0.55 * ((Math.sin(time * f.speed + f.phase) + 1) / 2);
+        const fx = cx + f.xOff * sceneScale + Math.sin(time * 1.8 + f.phase) * 14;
+        const fy = groundY + f.yOff * sceneScale + Math.cos(time * 1.5 + f.phase) * 10;
+        const r = f.r * 2.8 * sceneScale;
+        const grad = ctx.createRadialGradient(fx, fy, 0, fx, fy, r);
+        grad.addColorStop(0, `rgba(255, 240, 210, ${pulse})`);
+        grad.addColorStop(1, 'rgba(255, 240, 210, 0)');
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.arc(fx, fy, r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      if (sceneStarted) {
+        const leafSway = Math.sin(time * 2.0) * 12 * sceneScale;
+        drawFernBranch(cx - 10 * sceneScale, groundY - 15 * sceneScale, cx - 145 * sceneScale, groundY - 120 * sceneScale, 6, 1.05, leafSway, sceneScale, getSproutGrowth(time, 0.06, 2.3));
+        drawFernBranch(cx + 15 * sceneScale, groundY - 10 * sceneScale, cx + 140 * sceneScale, groundY - 100 * sceneScale, 5, 0.95, leafSway * 0.85, sceneScale, getSproutGrowth(time, 0.22, 2.3));
+        drawFernBranch(cx - 5 * sceneScale,  groundY - 30 * sceneScale, cx - 110 * sceneScale, groundY - 160 * sceneScale, 5, 0.9, leafSway * 1.1, sceneScale, getSproutGrowth(time, 0.38, 2.3));
+
+        for (const b of tallBlades) {
+          const g = getSproutGrowth(time, b.growDelay, 2.2);
+          const sway = Math.sin(time * 2.1 + b.phase) * 22 * sceneScale;
+          drawBlade(cx + b.dx * sceneScale, groundY, b.h * sceneScale, b.curve * sceneScale, b.w * sceneScale, sway, g);
+        }
+
+        for (const fl of flowers) {
+          drawSideCupFlower(cx, groundY, fl, time, sceneScale);
+        }
+
+        for (const t of shortTufts) {
+          const g = getSproutGrowth(time, t.growDelay, 1.9);
+          const sway = Math.sin(time * 2.3 + t.phase) * 9 * sceneScale;
+          drawBlade(cx + t.dx * sceneScale, groundY + 2 * sceneScale, t.h * sceneScale, t.curve * sceneScale, 4.8 * sceneScale, sway, g);
+        }
+
+        drawPeekingKitty(time);
+        drawFloatingKitties(cx, groundY, time, sceneScale);
+        drawRisingKitties(cx, time, sceneScale);
+      }
+
+      requestAnimationFrame(render);
+    }
+
+    requestAnimationFrame(render);
+  </script>
+</body>
+</html>
